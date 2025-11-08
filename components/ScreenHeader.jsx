@@ -11,9 +11,17 @@ export const useHeaderHeight = () => {
   return insets.top + 24 + 28;
 };
 
-const ScreenHeader = ({ title, showBackButton = true }) => {
+const ScreenHeader = ({ title, showBackButton = true, onBackPress }) => {
   const insets = useSafeAreaInsets();
   const router = useRouter();
+
+  const handleBackPress = () => {
+    if (onBackPress) {
+      onBackPress();
+    } else {
+      router.back();
+    }
+  };
 
   return (
     <View 
@@ -42,7 +50,7 @@ const ScreenHeader = ({ title, showBackButton = true }) => {
         <View className="bg-black/30 flex-row items-center justify-between px-4 py-3">
           {showBackButton ? (
             <TouchableOpacity
-              onPress={() => router.back()}
+              onPress={handleBackPress}
               style={{
                 padding: 8,
                 borderRadius: 20,

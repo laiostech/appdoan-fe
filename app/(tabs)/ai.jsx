@@ -11,8 +11,10 @@ import {
   Platform,
   SafeAreaView,
   ImageBackground,
+  Animated,
 } from 'react-native';
-import { FontAwesome5 } from '@expo/vector-icons';
+import { FontAwesome5, MaterialIcons, Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { API_CONFIG, apiRequest } from '../../config/api';
 
 export default function AIChat() {
@@ -90,6 +92,16 @@ export default function AIChat() {
       styles.messageContainer,
       message.isUser ? styles.userMessage : styles.aiMessage
     ]}>
+      {!message.isUser && (
+        <View style={styles.avatarContainer}>
+          <LinearGradient
+            colors={['#667eea', '#764ba2']}
+            style={styles.aiAvatar}
+          >
+            <MaterialIcons name="smart-toy" size={20} color="#FFFFFF" />
+          </LinearGradient>
+        </View>
+      )}
       <View style={[
         styles.messageBubble,
         message.isUser ? styles.userBubble : styles.aiBubble
@@ -107,6 +119,13 @@ export default function AIChat() {
           {message.timestamp}
         </Text>
       </View>
+      {message.isUser && (
+        <View style={styles.avatarContainer}>
+          <View style={styles.userAvatar}>
+            <Ionicons name="person" size={18} color="#FFFFFF" />
+          </View>
+        </View>
+      )}
     </View>
   );
 
@@ -119,6 +138,27 @@ export default function AIChat() {
       />
       <View style={styles.contentContainer}>
       <SafeAreaView style={styles.container}>
+        {/* Header */}
+        <LinearGradient
+          colors={['#667eea', '#764ba2']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={styles.header}
+        >
+          <View style={styles.headerContent}>
+            <View style={styles.headerIconContainer}>
+              <MaterialIcons name="smart-toy" size={20} color="#FFFFFF" />
+            </View>
+            <View style={styles.headerTextContainer}>
+              <Text style={styles.headerTitle}>CTV AI</Text>
+              <View style={styles.onlineIndicator}>
+                <View style={styles.onlineDot} />
+                <Text style={styles.onlineText}>Trực tuyến</Text>
+              </View>
+            </View>
+          </View>
+        </LinearGradient>
+
         <KeyboardAvoidingView 
           style={styles.container}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -137,6 +177,14 @@ export default function AIChat() {
           
           {isLoading && (
             <View style={[styles.messageContainer, styles.aiMessage]}>
+              <View style={styles.avatarContainer}>
+                <LinearGradient
+                  colors={['#667eea', '#764ba2']}
+                  style={styles.aiAvatar}
+                >
+                  <MaterialIcons name="smart-toy" size={20} color="#FFFFFF" />
+                </LinearGradient>
+              </View>
               <View style={[styles.messageBubble, styles.aiBubble]}>
                 <View style={styles.typingIndicator}>
                   <View style={[styles.typingDot, styles.dot1]} />
@@ -171,11 +219,16 @@ export default function AIChat() {
               onPress={sendMessage}
               disabled={!inputText.trim() || isLoading}
             >
-              <FontAwesome5 
-                name="paper-plane" 
-                size={18} 
-                color={(!inputText.trim() || isLoading) ? "#9CA3AF" : "#FFFFFF"} 
-              />
+              {(!inputText.trim() || isLoading) ? (
+                <Ionicons name="send" size={20} color="#9CA3AF" />
+              ) : (
+                <LinearGradient
+                  colors={['#667eea', '#764ba2']}
+                  style={styles.sendButtonGradient}
+                >
+                  <Ionicons name="send" size={20} color="#FFFFFF" />
+                </LinearGradient>
+              )}
             </TouchableOpacity>
           </View>
         </View>
@@ -194,54 +247,143 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: 'transparent',
   },
-
+  header: {
+    paddingTop: Platform.OS === 'ios' ? 40 : 8,
+    paddingBottom: 6,
+    paddingHorizontal: 16,
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 4,
+      },
+      android: {
+        elevation: 4,
+      },
+    }),
+  },
+  headerContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  headerIconContainer: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 10,
+  },
+  headerTextContainer: {
+    flex: 1,
+  },
+  headerTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    marginBottom: 1,
+  },
+  onlineIndicator: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  onlineDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: '#4ade80',
+    marginRight: 4,
+  },
+  onlineText: {
+    fontSize: 11,
+    color: 'rgba(255, 255, 255, 0.9)',
+  },
   messagesContainer: {
     flex: 1,
     paddingHorizontal: 16,
     paddingVertical: 12,
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    backgroundColor: 'rgba(255, 255, 255, 0.05)',
   },
   messageContainer: {
-    marginVertical: 4,
-  },
-  userMessage: {
+    flexDirection: 'row',
+    marginVertical: 6,
     alignItems: 'flex-end',
   },
+  userMessage: {
+    justifyContent: 'flex-end',
+  },
   aiMessage: {
-    alignItems: 'flex-start',
+    justifyContent: 'flex-start',
+  },
+  avatarContainer: {
+    marginHorizontal: 8,
+  },
+  aiAvatar: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.15,
+        shadowRadius: 3,
+      },
+      android: {
+        elevation: 3,
+      },
+    }),
+  },
+  userAvatar: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: '#6BB1EE',
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.15,
+        shadowRadius: 3,
+      },
+      android: {
+        elevation: 3,
+      },
+    }),
   },
   messageBubble: {
-    maxWidth: '80%',
+    maxWidth: '70%',
     paddingHorizontal: 16,
     paddingVertical: 12,
-    borderRadius: 20,
+    borderRadius: 18,
     ...Platform.select({
       ios: {
         shadowColor: '#000',
         shadowOffset: {
           width: 0,
-          height: 1,
+          height: 2,
         },
         shadowOpacity: 0.1,
-        shadowRadius: 2,
+        shadowRadius: 3,
       },
       android: {
-        elevation: 2,
-      },
-      web: {
-        boxShadow: '0px 1px 2px rgba(0, 0, 0, 0.1)',
+        elevation: 3,
       },
     }),
   },
   userBubble: {
     backgroundColor: '#6BB1EE',
-    borderBottomRightRadius: 6,
+    borderBottomRightRadius: 4,
   },
   aiBubble: {
     backgroundColor: '#FFFFFF',
-    borderBottomLeftRadius: 6,
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderBottomLeftRadius: 4,
   },
   messageText: {
     fontSize: 16,
@@ -285,17 +427,33 @@ const styles = StyleSheet.create({
   inputContainer: {
     paddingHorizontal: 16,
     paddingVertical: 8,
-    paddingBottom: Platform.OS === 'ios' ? 25 : 12,
+    paddingBottom: Platform.OS === 'ios' ? 24 : 12,
     marginBottom: 50,
+    backgroundColor: '#FFFFFF',
+    borderTopWidth: 1,
+    borderTopColor: '#E5E7EB',
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: -2 },
+        shadowOpacity: 0.05,
+        shadowRadius: 4,
+      },
+      android: {
+        elevation: 8,
+      },
+    }),
   },
   inputWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F3F4F6',
-    borderRadius: 20,
+    backgroundColor: '#F9FAFB',
+    borderRadius: 22,
     paddingHorizontal: 12,
-    paddingVertical: 6,
-    minHeight: 40,
+    paddingVertical: 4,
+    minHeight: 44,
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
   },
   textInput: {
     flex: 1,
@@ -303,18 +461,24 @@ const styles = StyleSheet.create({
     color: '#1F2937',
     maxHeight: 80,
     paddingVertical: 6,
-    backgroundColor: '#F3F4F6',
+    paddingHorizontal: 4,
   },
   sendButton: {
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#E74C3C',
     alignItems: 'center',
     justifyContent: 'center',
-    marginLeft: 8,
+    marginLeft: 4,
+  },
+  sendButtonGradient: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   sendButtonDisabled: {
-    backgroundColor: '#E5E7EB',
+    backgroundColor: 'transparent',
   },
 }); 

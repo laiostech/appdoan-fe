@@ -125,7 +125,10 @@ const MilitaryManagementScreen = () => {
 
   return (
     <View className="flex-1 bg-gray-100">
-      <ScreenHeader title="Quản lý Đại đội" />
+      <ScreenHeader 
+        title="Quản lý Đại đội" 
+        onBackPress={() => router.push('/management')}
+      />
 
       {/* Statistics */}
       {statistics && (

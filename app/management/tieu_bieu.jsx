@@ -14,7 +14,7 @@ export default function TieuBieuScreen() {
       <SafeAreaView style={styles.headerContainer}>
         <TouchableOpacity
           style={styles.backButton}
-          onPress={() => router.back()}
+          onPress={() => router.push('/management')}
         >
           <MaterialIcons name="arrow-back" size={24} color="white" />
         </TouchableOpacity>

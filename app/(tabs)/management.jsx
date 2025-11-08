@@ -1,21 +1,12 @@
-import { View, Text, ScrollView, TouchableOpacity, SafeAreaView, ImageBackground, Platform } from "react-native";
+import { View, Text, ScrollView, TouchableOpacity } from "react-native";
 import { useRouter } from 'expo-router';
+import TabHeader from '../../components/TabHeader';
 
 export default function ManagementScreen() {
   const router = useRouter();
   return (
     <View className="flex-1 bg-gray-100">
-      <View className="rounded-lg overflow-hidden">
-        <ImageBackground 
-          source={require("../../assets/images/header.jpg")}
-          className="w-full"
-          resizeMode="cover"
-        >
-          <SafeAreaView style={{paddingTop: Platform.OS === 'android' ? 35 : 0}}>
-            <Text className="text-2xl text-white font-bold text-center my-3">Quản lý</Text>
-          </SafeAreaView>
-        </ImageBackground>
-      </View>
+      <TabHeader title="Quản lý" />
       
       <ScrollView className="flex-1 p-6">
         <View className="space-y-4">

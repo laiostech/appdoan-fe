@@ -38,7 +38,10 @@ export default function TuTuongScreen() {
 
   return (
     <View className="flex-1 bg-gray-50">
-      <ScreenHeader title="Phân loại tư tưởng" />
+      <ScreenHeader 
+        title="Phân loại tư tưởng" 
+        onBackPress={() => router.push('/management')}
+      />
       <View className="flex-1 p-4" style={{ paddingTop: headerHeight + 16 }}>
         <FlatList
           data={data}

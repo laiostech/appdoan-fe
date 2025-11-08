@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, FlatList, Image, SafeAreaView, Pressable, ActivityIndicator, Platform, ImageBackground, Alert } from 'react-native';
-import NewsHeader from '@/components/NewsHeader';
+import { View, Text, FlatList, Pressable, ActivityIndicator, ImageBackground, Alert } from 'react-native';
+import NewsHeader from '../../components/NewsHeader';
+import TabHeader from '../../components/TabHeader';
 import StudyDocumentList from '../../components/StudyDocumentList';
 import { useRouter } from "expo-router";
 import { API_CONFIG, apiRequest } from "../../config/api";
@@ -98,30 +99,14 @@ export default function NewsScreen() {
 
   return (
     <View className="flex-1 bg-gray-50">
-      <View className="rounded-b-2xl overflow-hidden">
-        <ImageBackground 
-          source={require("../../assets/images/header.jpg")}
-          className="w-full"
-          resizeMode="cover"
-        >
-          <SafeAreaView style={{paddingTop: Platform.OS === 'android' ? 35 : 0}}>
-            <Text className="text-2xl text-white font-bold text-center my-4" 
-                style={{ 
-                  textShadowColor: 'rgba(0, 0, 0, 0.3)',
-                  textShadowOffset: { width: 2, height: 2 },
-                  textShadowRadius: 4
-                }}>
-              Bảng tin
-            </Text>
-            <View className="px-4 pb-3">
-              <NewsHeader
-                selectedCategory={selectedCategory}
-                setSelectedCategory={setSelectedCategory}
-              />
-            </View>
-          </SafeAreaView>
-        </ImageBackground>
-      </View>
+      <TabHeader title="Bảng tin">
+        <View className="px-4">
+          <NewsHeader
+            selectedCategory={selectedCategory}
+            setSelectedCategory={setSelectedCategory}
+          />
+        </View>
+      </TabHeader>
       {renderContent()}
     </View>
   );

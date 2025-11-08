@@ -1,7 +1,7 @@
 // API Configuration
 export const API_CONFIG = {
-  BASE_URL: "http://180.93.42.68:8080",
-  // BASE_URL: "http://192.168.1.127:8080",
+  // BASE_URL: "http://180.93.42.68:8080",
+  BASE_URL: "http://192.168.1.127:8080",
   
   // API Endpoints
   ENDPOINTS: {

@@ -1,8 +1,6 @@
 import React from 'react';
-import { View, Text, Image, ScrollView, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-
-const { width } = Dimensions.get('window');
+import { View, Text, Image, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import TabHeader from '../../components/TabHeader';
 
 const games = [
   { id: 1, name: 'Trivia: Câu hỏi và đáp án', image: require('../../assets/games/game1.png') },
@@ -42,20 +40,21 @@ export default function Entertainment() {
 
   return (
     <View style={styles.container}>
-      {/* Header Image - không bọc SafeAreaView để sát mép trên */}
-      <Image 
-        source={require('../../assets/images/header-entertainment.png')} 
-        style={styles.headerImage}
-        resizeMode="stretch"
-      />
-      {/* SafeAreaView chỉ bọc phần nội dung bên dưới */}
-      <SafeAreaView style={styles.safeContainer} edges={['left', 'right', 'bottom']}>
-        <ScrollView style={styles.gamesContainer} showsVerticalScrollIndicator={false}>
-          <View style={styles.gamesList}>
-            {games.map(renderGameItem)}
-          </View>
-        </ScrollView>
-      </SafeAreaView>
+      <TabHeader title="Giải trí" />
+      
+      <ScrollView style={styles.gamesContainer} showsVerticalScrollIndicator={false}>
+        <View style={styles.introSection}>
+          <Text style={styles.subtitle}>DÀNH CHO CÁN BỘ, CHIẾN SĨ</Text>
+          <Text style={styles.mainTitle}>TRÒ CHƠI TRÍ TUỆ QUÂN SỰ</Text>
+          <Text style={styles.description}>
+            Các trò chơi trí tuệ quân sự là các hoạt động nhằm kích thích tư duy, giúp cán bộ, chiến sĩ rèn luyện khả năng suy luận, giải quyết vấn đề và sáng tạo. Đồng thời giúp người chơi ôn luyện các kiến thức về chính trị, quân sự,...
+          </Text>
+        </View>
+        
+        <View style={styles.gamesList}>
+          {games.map(renderGameItem)}
+        </View>
+      </ScrollView>
     </View>
   );
 }
@@ -65,17 +64,38 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#f5f5f5',
   },
-  headerImage: {
-    width: '100%',
-    height: 400,
-  },
-  safeContainer: {
-    flex: 1,
-    backgroundColor: 'white',
-  },
   gamesContainer: {
     flex: 1,
     backgroundColor: 'white',
+  },
+  introSection: {
+    paddingHorizontal: 20,
+    paddingTop: 20,
+    paddingBottom: 16,
+    backgroundColor: '#f8f9fa',
+    borderBottomWidth: 1,
+    borderBottomColor: '#e0e0e0',
+  },
+  subtitle: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#666',
+    letterSpacing: 1,
+    marginBottom: 8,
+    textAlign: 'center',
+  },
+  mainTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#1a1a1a',
+    marginBottom: 12,
+    textAlign: 'center',
+  },
+  description: {
+    fontSize: 14,
+    lineHeight: 22,
+    color: '#555',
+    textAlign: 'justify',
   },
   gamesList: {
     paddingHorizontal: 20,

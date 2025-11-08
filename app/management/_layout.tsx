@@ -14,7 +14,7 @@ export default function ManagementLayout() {
         fullScreenGestureEnabled: true,
         animationEnabled: true,
         gestureResponseDistance: {
-          horizontal: Platform.OS === 'ios' ? 50 : 25,
+          horizontal: 100,
         },
         animationTypeForReplace: 'push',
       }}
@@ -28,7 +28,7 @@ export default function ManagementLayout() {
           fullScreenGestureEnabled: true,
           animationEnabled: true,
           gestureResponseDistance: {
-            horizontal: Platform.OS === 'ios' ? 50 : 25,
+            horizontal: 100,
           },
         }}
       />
@@ -41,7 +41,7 @@ export default function ManagementLayout() {
           fullScreenGestureEnabled: true,
           animationEnabled: true,
           gestureResponseDistance: {
-            horizontal: Platform.OS === 'ios' ? 50 : 25,
+            horizontal: 100,
           },
         }}
       />
@@ -54,7 +54,7 @@ export default function ManagementLayout() {
           fullScreenGestureEnabled: true,
           animationEnabled: true,
           gestureResponseDistance: {
-            horizontal: Platform.OS === 'ios' ? 50 : 25,
+            horizontal: 100,
           },
         }}
       />
