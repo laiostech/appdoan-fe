@@ -5,8 +5,6 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { View, StyleSheet, Platform } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import 'react-native-reanimated';
 
 import { useColorScheme } from '../hooks/useColorScheme';
 
@@ -37,6 +35,7 @@ export default function RootLayout() {
       <StatusBar style="light" backgroundColor="transparent" translucent={true} />
       <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
         <Stack 
+          initialRouteName="(auth)"
           screenOptions={{ 
             headerShown: false, 
             gestureEnabled: true,
@@ -47,7 +46,6 @@ export default function RootLayout() {
             },
           }}
         >
-          <Stack.Screen name="index" options={{ headerShown: false }} />
           <Stack.Screen name="(auth)" options={{ headerShown: false }} />
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen 

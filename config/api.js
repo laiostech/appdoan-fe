@@ -1,25 +1,27 @@
+import { Platform } from 'react-native';
+
 // API Configuration
 export const API_CONFIG = {
-  // BASE_URL: "http://180.93.42.68:8080",
-  BASE_URL: "http://192.168.1.127:8080",
-  
+  BASE_URL: "http://192.168.100.44:8080",
+  // BASE_URL: "http://163.61.183.46:8080",
+
   // API Endpoints
   ENDPOINTS: {
     // Authentication
     LOGIN: "/auth/login",
     REGISTER: "/auth/register",
-    
+
     // News
     NEWS: "/api/news",
     NEWS_BY_ID: (id) => `/api/news/${id}`,
     NEWS_BY_CATEGORY: (category) => `/api/news?category=${category}`,
-    
+
     // Images
     IMAGES_UPLOAD: "/api/images/upload",
-    
+
     // User Management
     USERS: "/api/users",
-    
+
     // Military Management
     COMPANIES: "/api/military/companies",
     COMPANY_BY_ID: (id) => `/api/military/companies/${id}`,
@@ -27,10 +29,10 @@ export const API_CONFIG = {
     SOLDIERS: "/api/military/soldiers",
     SOLDIER_BY_ID: (id) => `/api/military/soldiers/${id}`,
     SOLDIERS_STATISTICS: "/api/military/soldiers/statistics",
-    
+
     // AI Chat
     AI_CHAT: "/api/ai/chat",
-    
+
     // News Tu Tuong
     NEWS_TU_TUONG_MONTHS: "/api/news-tutuong/news-months",
     NEWS_TU_TUONG_MONTH_BY_ID: (id) => `/api/news-tutuong/news-months/${id}`,
@@ -38,7 +40,7 @@ export const API_CONFIG = {
     NEWS_TU_TUONG_KET_QUA_PHAN_LOAI: (id) => `/api/news-tutuong/news-months/${id}/ket_qua_phan_loai`,
     DANH_SACH_QUAN_NHAN: "/api/news-tutuong/danh-sach-quan-nhan",
     KET_QUA_PHAN_LOAI: "/api/news-tutuong/ket-qua-phan-loai",
-    
+
     // Other endpoints can be added here
   }
 };
@@ -51,12 +53,12 @@ export const buildApiUrl = (endpoint) => {
 // Common fetch wrapper with error handling
 export const apiRequest = async (endpoint, options = {}) => {
   const url = buildApiUrl(endpoint);
-  
+
   // For GET requests, don't set Content-Type
-  const defaultHeaders = options.method === 'GET' || !options.method 
-    ? {} 
+  const defaultHeaders = options.method === 'GET' || !options.method
+    ? {}
     : { 'Content-Type': 'application/json' };
-  
+
   const defaultOptions = {
     headers: {
       ...defaultHeaders,
@@ -67,12 +69,12 @@ export const apiRequest = async (endpoint, options = {}) => {
 
   try {
     const response = await fetch(url, defaultOptions);
-    
+
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       throw new Error(errorData.detail || errorData.message || `HTTP Error: ${response.status}`);
     }
-    
+
     return await response.json();
   } catch (error) {
     console.error('API Request Error:', error);
@@ -83,10 +85,10 @@ export const apiRequest = async (endpoint, options = {}) => {
 // Specialized function for image upload
 export const uploadImage = async (imageUri) => {
   const formData = new FormData();
-  
+
   // Extract filename from URI
   const filename = imageUri.split('/').pop() || 'image.jpg';
-  
+
   // Detect file type from URI or use JPEG as default
   let mimeType = 'image/jpeg';
   if (filename.toLowerCase().includes('.png')) {
@@ -96,12 +98,28 @@ export const uploadImage = async (imageUri) => {
   } else if (filename.toLowerCase().includes('.webp')) {
     mimeType = 'image/webp';
   }
-  
-  formData.append('image', {
-    uri: imageUri,
-    type: mimeType,
-    name: filename,
-  });
+
+  if (Platform.OS === 'web') {
+    // For Web: fetch the blob from the URI
+    const response = await fetch(imageUri);
+    const blob = await response.blob();
+
+    // Fix: Blob URIs don't have extensions, so we must add one based on mime type
+    let name = filename;
+    if (!name.includes('.')) {
+      const ext = blob.type.split('/')[1] || 'jpg';
+      name = `${name}.${ext === 'jpeg' ? 'jpg' : ext}`;
+    }
+
+    formData.append('image', blob, name);
+  } else {
+    // For Native (iOS/Android): append object
+    formData.append('image', {
+      uri: imageUri,
+      type: mimeType,
+      name: filename,
+    });
+  }
 
   try {
     const response = await fetch(buildApiUrl(API_CONFIG.ENDPOINTS.IMAGES_UPLOAD), {
